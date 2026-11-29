@@ -1,0 +1,22 @@
+Building configuration...
+!
+hostname R2
+!
+interface GigabitEthernet0/0
+ ip address 192.168.10.97 255.255.255.240
+!
+interface GigabitEthernet0/1
+ ip address 192.168.10.113 255.255.255.240
+!
+interface GigabitEthernet0/2
+ ip address 192.168.10.122 255.255.255.252
+!
+ip route 192.168.10.0 255.255.255.192 192.168.10.121
+!
+end
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.10.97   YES manual up                    up
+GigabitEthernet0/1     192.168.10.113  YES manual up                    up
+GigabitEthernet0/2     192.168.10.122  YES manual administratively down down
+Codes: L - local, C - connected, S - static
+S        192.168.10.0/26 [1/0] via 192.168.10.121

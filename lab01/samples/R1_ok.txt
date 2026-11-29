@@ -1,0 +1,33 @@
+Building configuration...
+
+Current configuration : 900 bytes
+!
+hostname R1
+!
+interface GigabitEthernet0/0
+ description LAN-A-Sales
+ ip address 192.168.10.1 255.255.255.192
+ duplex auto
+!
+interface GigabitEthernet0/1
+ description LAN-B-Office
+ ip address 192.168.10.65 255.255.255.224
+!
+interface GigabitEthernet0/2
+ description LINK-TO-R2
+ ip address 192.168.10.121 255.255.255.252
+!
+ip route 192.168.10.96 255.255.255.240 192.168.10.122
+ip route 192.168.10.112 255.255.255.248 192.168.10.122
+!
+end
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.10.1    YES manual up                    up
+GigabitEthernet0/1     192.168.10.65   YES manual up                    up
+GigabitEthernet0/2     192.168.10.121  YES manual up                    up
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+Gateway of last resort is not set
+      192.168.10.0/24 is variably subnetted, 8 subnets, 5 masks
+C        192.168.10.0/26 is directly connected, GigabitEthernet0/0
+S        192.168.10.96/28 [1/0] via 192.168.10.122
+S        192.168.10.112/29 [1/0] via 192.168.10.122
